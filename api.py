@@ -1,0 +1,21 @@
+import requests
+
+
+
+uri="https://172.22.89.119:9000/api/historian/v02/tagvalues"
+
+
+headers = {"Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI0Iiwicm9sZSI6IiIsIlBlcm1pc3Npb24iOiI7MS4wOzEuMTsxLjI7MS40OzEuODsxLjE2OzEuMzI7MS42NDsxLjEyODsxLjI1NjsxLjUxMjsxLjEwMjQ7Mi4wOzIuMTsyLjI7Mi40OzIuODszLjA7My4xOzQuMDs0LjE7NC4yOzQuNDs0Ljg7NC4xNjs0LjMyOzQuNjQ7NC4xMjg7NS4wOzUuMTs1LjI7NS40OzUuODs1LjE2OzYuMDs2LjE7Ni4yOzYuNDs2Ljg7Ny4wOzcuMTs3LjI7Ny40OzcuODs3LjE2OzcuMzI7Ny42NDs3LjEwMDs4LjA7OC4xOzkuMDs5LjE7MTAuMDsxMC4xOzEwLjI7MTEuMDsxMS4xOzExLjI7MTIuMDsxMi4xOzEyLjI7MTQuMDsxNC4xOzE1LjA7MTUuMjsxNi4wOzE2LjE7MTYuMjsxNy4wOzE3LjE7MTcuMjsxOC4wOzE4LjE7MTkuMDsxOS4xOzIwLjA7MjAuMTsyMy4wOzIzLjE7MjQuMDsyNC4xOzI1LjA7MjUuMTsyNi4wOzI2LjE7MjcuMDsyNy4xOzI4LjA7MjguMTsyOS4wOzI5LjE7MzAuMDszMC4xOzMwLjI7MzAuNDszMS4wOzMxLjE7MzIuMDszMi4xOzMzLjA7MzMuMTszNC4wOzM0LjE7MzUuMDszNS4xOzM2LjA7MzYuMTszNy4wOzM3LjE7MzguMDszOC4xOzM5LjA7MzkuMTs0MC4wOzQwLjE7IiwidW5pcXVlX25hbWUiOiJYaWUgWWl0aW5nIiwiZ2l2ZW5fbmFtZSI6IllpdGluZyIsIm5iZiI6MTc3MjE2MjQzNCwiZXhwIjoxODAzNjk4NDM0LCJpYXQiOjE3NzIxNjI0MzR9.MoJW4_YmDKQysk4rElG97f23JhTASrO0NNXiuTdhpH4"}
+
+
+
+id = 5
+
+params = {"ids":[id]}
+
+
+tag_value = requests.get(uri,headers=headers,params=params,verify=False)
+
+print(tag_value.json())
+
+#output: [{'tagID': 5, 'value': 0.16516050696372986, 'timestamp': '2025-04-05T14:55:35.354Z', 'quality': 192}]
